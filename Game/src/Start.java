@@ -1,10 +1,10 @@
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class Start {
   static Scanner input = new Scanner(System.in);
 
   public static void main(String[] args) {
-
 
     System.out.println(
             "__  __                 _             \n" +
@@ -35,8 +35,31 @@ public static void front() {
           [A] Inspect Door
           [B] Inspect West Window
           [C] Inspect East Window
-          [ANY CHARACTER] Look around
+          [D] Look around
           
           """);
+  String choice = input.nextLine();
+  switch (choice) {
+    case "a" -> inspectDoor();
+    case "b" -> westWindow();
+    case "c" -> eastWindow();
+    default -> lookAround();
   }
+ }
+public static void inspectDoor(){
+
+ }
+public static void westWindow(){
+
+  }
+public static void eastWindow(){
+
+  }
+public static void lookAround(){
+    System.out.printf("""
+                     You find a large rock in the garden
+                     +1 rock added to inventory
+                     """);
+    manager.addItem("Rock", 1);
+ }
 }
