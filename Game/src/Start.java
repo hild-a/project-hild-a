@@ -59,6 +59,7 @@ public static void firstChoice() {
 
     /**
      * This method plays if the user selects a. The user will need to have "Rock" in their inventory to proceed
+     * If user proceeds they will be taken to foyer.
       */
 public static void inspectDoor(){
     if(manager.hasItem("Rock")){
@@ -70,7 +71,7 @@ public static void inspectDoor(){
  }
     /**
      * This method plays if the user selects b. The user will need to have "Rock" in their inventory
-     * to proceed.
+     * to proceed. If user proceeds they will be taken to West front room
      */
     public static void westWindow(){
     if(manager.hasItem("Rock")){
@@ -86,7 +87,7 @@ public static void inspectDoor(){
   }
     /**
      * This method plays if the user selects c. The user will need to have "Rock" in their inventory
-     * to proceed.
+     * to proceed. If user proceeds they will be taken to East front room
       */
 public static void eastWindow(){
     if(manager.hasItem("Rock")){
