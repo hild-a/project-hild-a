@@ -1,3 +1,8 @@
+/**
+ * This program plays when the player is if the Foyer area.
+ * The player will be given options to go to the living room or front rooms
+ */
+
 import java.util.Scanner;
 import java.util.ArrayList;
 
@@ -20,12 +25,20 @@ public class Foyer {
           [B] Door to the East
           [C] Door to the West
           """);
-        //This runs the method the user selects and converts input to lowercase
+        //This runs the class the user selects and converts input to lowercase
         String choice = input.nextLine().toLowerCase();
         switch (choice) {
-            case "a" -> northDoor();
-            case "b" -> eastDoor();
-            default -> westDoor();
+            case "a" -> {
+                //livingroom
+            }
+            case "b" -> {
+                EFrontRoom eFrontRoom = new EFrontRoom();
+                eFrontRoom.enter();
+            }
+            default -> {
+                WFrontRoom wFrontRoom = new WFrontRoom();
+            wFrontRoom.enter();
+            }
         }
     }
 }
