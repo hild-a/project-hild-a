@@ -48,7 +48,7 @@ public static void firstChoice() {
           [D] Look around
           """);
   //This runs the method the user selects and converts input to lowercase
-  String choice = input.nextLine().toLowerCase;
+  String choice = input.nextLine().toLowerCase();
   switch (choice) {
     case "a" -> inspectDoor();
     case "b" -> westWindow();
