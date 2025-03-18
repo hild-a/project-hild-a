@@ -9,7 +9,7 @@ import java.util.ArrayList;
 public class Foyer {
     static Scanner input = new Scanner(System.in);
     static InventoryManager manager = new InventoryManager();
-    public static void main(String[] args) {
+    public static void run() {
 
         System.out.printf("""
                 You step into the foyer
@@ -28,17 +28,9 @@ public class Foyer {
         //This runs the class the user selects and converts input to lowercase
         String choice = input.nextLine().toLowerCase();
         switch (choice) {
-            case "a" -> {
-                //livingroom
-            }
-            case "b" -> {
-                EFrontRoom eFrontRoom = new EFrontRoom();
-                eFrontRoom.enter();
-            }
-            default -> {
-                WFrontRoom wFrontRoom = new WFrontRoom();
-            wFrontRoom.enter();
-            }
+            case "a" -> System.out.println("Hello World");
+            case "b" -> EFrontRoom.run();
+            default -> WFrontRoom.run();
         }
     }
 }
