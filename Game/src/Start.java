@@ -78,6 +78,8 @@ public static void inspectDoor(){
     public static void westWindow(){
     if(manager.hasItem("Rock")){
         System.out.println("You smash the window with the rock and climb inside");
+        Foyer foyer = new Foyer();
+        foyer.enter();
     }else {
         System.out.printf("""
                     The window is locked 
