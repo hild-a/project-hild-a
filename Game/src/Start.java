@@ -1,11 +1,15 @@
+/**
+ * This program starts the game, and gives players their first option.
+ */
+
 import java.util.Scanner;
 import java.util.ArrayList;
 
 public class Start {
   static Scanner input = new Scanner(System.in);
-
+  static InventoryManager manager = new InventoryManager();
   public static void main(String[] args) {
-
+    //Prints title
     System.out.println(
             "__  __                 _             \n" +
                     "|  \\/  | __ _ _ __  ___(_) ___  _ __  \n" +
@@ -17,6 +21,7 @@ public class Start {
                     "        |  _  | |_| | | | | |_        \n" +
                     "        |_| |_|\\__,_|_| |_|\\__|"
     );
+    //Runs method front()
     front();
   }
 public static void front() {
@@ -38,6 +43,7 @@ public static void front() {
           [D] Look around
           
           """);
+  //This runs the method the user selects
   String choice = input.nextLine();
   switch (choice) {
     case "a" -> inspectDoor();
@@ -47,7 +53,7 @@ public static void front() {
   }
  }
 public static void inspectDoor(){
-
+    if()
  }
 public static void westWindow(){
 
@@ -55,6 +61,9 @@ public static void westWindow(){
 public static void eastWindow(){
 
   }
+/*This method prints a message and adds a rock to user inventory
+The user cannot move forward without the rock.
+ */
 public static void lookAround(){
     System.out.printf("""
                      You find a large rock in the garden
