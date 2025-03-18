@@ -64,6 +64,8 @@ public static void firstChoice() {
 public static void inspectDoor(){
     if(manager.hasItem("Rock")){
       System.out.println("You use the rock to smash the lock and the door swings open");
+      Foyer foyer = new Foyer();
+      foyer.enter();
     }else {
         System.out.println("The door is locked");
         firstChoice();
