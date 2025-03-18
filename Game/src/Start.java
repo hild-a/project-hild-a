@@ -21,30 +21,34 @@ public class Start {
                     "        |  _  | |_| | | | | |_        \n" +
                     "        |_| |_|\\__,_|_| |_|\\__|"
     );
-    //Runs method front()
-    front();
+    //Runs method introduction()
+    introduction();
   }
-public static void front() {
-  System.out.printf("""
-          It's night time, and the grounds are empty and quiet except for the winds and soft chirp of crickets in the
-          distance. You stand in front of the mansion. Its face stretches to your right and left as far as the eye can see,
-          each end disappearing into the darkness. You remember the tip you were given several weeks ago, slipped to you by
-          a fellow parton in a local pub (for a fee of course). The letter said, "Wooden case Basement,"
-          It was enough for you to take this risk to have a kind of wealth you've never experienced.
-          Tonight is the last chance you have to collect your boon.
-          
-          You look up at your target.
-          The front door is ahead of you. There is a window to your East and West.
-          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+public static void introduction() {
+    System.out.printf("""
+            It's night time, and the grounds are empty and quiet except for the winds and soft chirp of crickets in the
+            distance. You stand in front of the mansion. Its face stretches to your right and left as far as the eye can see,
+            each end disappearing into the darkness. You remember the tip you were given several weeks ago, slipped to you by
+            a fellow parton in a local pub (for a fee of course). The letter said, "Wooden case Basement,"
+            It was enough for you to take this risk to have a kind of wealth you've never experienced.
+            Tonight is the last chance you have to collect your boon.
+            
+            You look up at your target.
+            The front door is ahead of you. There is a window to your East and West.
+            """);
+    firstChoice();
+}
+public static void firstChoice() {
+    System.out.printf("""
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
           Command?
           [A] Inspect Door
           [B] Inspect West Window
           [C] Inspect East Window
           [D] Look around
-          
           """);
-  //This runs the method the user selects
-  String choice = input.nextLine();
+  //This runs the method the user selects and converts input to lowercase
+  String choice = input.nextLine().toLowerCase;
   switch (choice) {
     case "a" -> inspectDoor();
     case "b" -> westWindow();
@@ -52,23 +56,64 @@ public static void front() {
     default -> lookAround();
   }
  }
+
+    /**
+     * This method plays if the user selects a. The user will need to have "Rock" in their inventory to proceed
+      */
 public static void inspectDoor(){
-    if()
+    if(manager.hasItem("Rock")){
+      System.out.println("You use the rock to smash the lock and the door swings open");
+    }else {
+        System.out.println("The door is locked");
+        firstChoice();
+    }
  }
-public static void westWindow(){
-
+    /**
+     * This method plays if the user selects b. The user will need to have "Rock" in their inventory
+     * to proceed.
+     */
+    public static void westWindow(){
+    if(manager.hasItem("Rock")){
+        System.out.println("You smash the window with the rock and climb inside");
+    }else {
+        System.out.printf("""
+                    The window is locked 
+                    You look inside, the lights are off and you see a dresser, desk, and side table 
+                    There is one door on the East wall
+                    """);
+        firstChoice();
+    }
   }
+    /**
+     * This method plays if the user selects c. The user will need to have "Rock" in their inventory
+     * to proceed.
+      */
 public static void eastWindow(){
-
+    if(manager.hasItem("Rock")){
+        System.out.println("You smash the window with the rock and climb inside");
+    }else {
+        System.out.printf("""
+                   The window is locked 
+                   You look inside, the lights are off and you see a large leather chair and bookshelf
+                   There are two doors, one to the East and one to the West
+                   """);
+        firstChoice();
+    }
   }
-/*This method prints a message and adds a rock to user inventory
-The user cannot move forward without the rock.
+/**This method prints a message and adds a rock to user inventory
+The user cannot move forward without the rock. The user cannot pick up rock more than once.
  */
 public static void lookAround(){
-    System.out.printf("""
-                     You find a large rock in the garden
-                     +1 rock added to inventory
-                     """);
-    manager.addItem("Rock", 1);
+   if(manager.hasItem("Rock")) {
+       System.out.println("Nothing more to see here");
+       firstChoice();
+   }else {
+       System.out.printf("""
+               You find a large rock in the garden
+               +1 rock added to inventory
+               """);
+       manager.addItem("Rock", 1);
+       firstChoice();
+   }
  }
 }
