@@ -6,11 +6,13 @@ import java.util.ArrayList;
 
 public class InventoryManager {
     // Class-level inventory list
-    private ArrayList<InItem> inventory = new ArrayList<>();
+    private ArrayList<String> inventory = new ArrayList<>();
 
     // Method to add an item to the inventory
     public void addItem(String name, int quantity) {
-        inventory.add(new InItem(name, quantity));
+        for (int i = 0; i < quantity; i++) {
+            inventory.add(name);
+        }
     }
 
     //Checks if the inventory contains an item
@@ -19,11 +21,9 @@ public class InventoryManager {
     }
 
     // Method to display the inventory (optional)
-    public void displayInventory() {
-        System.out.println("Inventory:");
-        for (InItem item : inventory) {
-            System.out.println("- " + item);
-        }
+    //System.out.println("Current Inventory: " + manager.getInventory());
+    public ArrayList<String> getInventory() {
+        return new ArrayList<>(inventory);
     }
 }
 
