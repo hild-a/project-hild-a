@@ -8,6 +8,7 @@ import java.util.ArrayList;
 public class LivingRoom {
     static Scanner input = new Scanner(System.in);
     static InventoryManager manager = new InventoryManager();
+    private static boolean playedCouch = false; //used to track if user has played the couch method
 
     public static void run() {
         System.out.printf("""
@@ -28,9 +29,25 @@ public class LivingRoom {
         String choice = input.nextLine().toLowerCase();
         switch (choice) {
             case "a" -> doors();
-            case "b" -> EFrontRoom.run();
+            case "b" -> couch();
             default -> Foyer.run();
         }
+    }
+
+    /**
+     * This method gives the user an item
+     * if the user plays this method more than once then they receive a different message
+     */
+    public static void couch() {
+        if(!playedCouch){
+            System.out.println("You have already searched this area");
+        }else {
+        System.out.println("You search the couch and find a piece of paper with the letter N written on it");
+        System.out.println("It is added to your inventory");
+        manager.addItem("Paper", 1);
+        playedCouch = true;
+        choiceLiving();
+    }
     }
 
     /**
@@ -71,14 +88,33 @@ public class LivingRoom {
             default -> choiceLiving();
         }
     }
+
+    /**
+     * This method will give the user an item when it is first selected
+     * if the user already selected this door they will be sent back to choiceLiving()
+     */
     public static void doorOne() {
-        System.out.println("You picked the wrong door but you receive +1 lock pick set for trying");
-        manager.addItem("Lock pick", 1);
-        choiceLiving();
+        if (manager.hasItem("Lock pick") || manager.hasItem("Rope") ) {
+            System.out.println("You try the handle, the door is now locked");
+            choiceLiving();
+        }else {
+            System.out.println("You picked the wrong door but you receive +1 lock pick set for trying");
+            manager.addItem("Lock pick", 1);
+            choiceLiving();
+        }
     }
+    /**
+     * This method will give the user an item when it is first selected
+     * if the user already selected this door they will be sent back to choiceLiving()
+     */
     public static void doorTwo() {
-        System.out.println("You picked the wrong door but you receive +1 rope for trying");
-        manager.addItem("Rope", 1);
-        choiceLiving();
+        if (manager.hasItem("Rope") || manager.hasItem("Lock pick")) {
+            System.out.println("You try the handle, the door is now locked");
+            choiceLiving();
+        } else {
+            System.out.println("You picked the wrong door but you receive +1 rope for trying");
+            manager.addItem("Rope", 1);
+            choiceLiving();
+        }
     }
 }

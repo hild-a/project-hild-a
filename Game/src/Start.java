@@ -9,6 +9,7 @@ public class Start {
   static Scanner input = new Scanner(System.in);
   static InventoryManager manager = new InventoryManager();
   public static void main(String[] args) {
+
     //Prints title
     System.out.println(
             "__  __                 _             \n" +
