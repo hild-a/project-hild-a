@@ -15,6 +15,7 @@ public class LivingRoom {
                 You enter the living room
                 There is a couch on the wall to the West, to the East there are three doors
                 """);
+        choiceLiving();
     }
 
     public static void choiceLiving() {
