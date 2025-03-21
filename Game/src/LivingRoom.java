@@ -18,6 +18,9 @@ public class LivingRoom {
         choiceLiving();
     }
 
+    /**
+     * This method gives the user options of things to do in the living room
+     */
     public static void choiceLiving() {
         System.out.printf("""
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

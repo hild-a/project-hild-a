@@ -1,3 +1,6 @@
+/**
+ * This program will run the choices and puzzles for the East front room
+ */
 import java.util.Scanner;
 import java.util.ArrayList;
 
@@ -8,7 +11,7 @@ public class EFrontRoom {
     public static void run() {
 
         System.out.printf("""
-                Hello World!
+                You enter the East front room
                 """);
     }
 }

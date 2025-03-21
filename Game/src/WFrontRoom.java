@@ -1,3 +1,7 @@
+/**
+ * This program will run the choices and puzzles for the West front room
+ */
+
 import java.util.Scanner;
 import java.util.ArrayList;
 
@@ -8,7 +12,7 @@ public class WFrontRoom {
     public static void run() {
 
         System.out.printf("""
-                Hello World!
+                you enter the west front room
                 """);
     }
 }

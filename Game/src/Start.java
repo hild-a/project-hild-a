@@ -39,7 +39,11 @@ public static void introduction() {
             """);
     firstChoice();
 }
-public static void firstChoice() {
+
+    /**
+     * This method gives the user options to investigate or enter rooms
+     */
+    public static void firstChoice() {
     System.out.printf("""
           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
           Command?
@@ -48,13 +52,13 @@ public static void firstChoice() {
           [C] Inspect East Window
           [D] Look around
           """);
-  //This runs the method the user selects and converts input to lowercase
-  String choice = input.nextLine().toLowerCase();
-  switch (choice) {
-    case "a" -> inspectDoor();
-    case "b" -> westWindow();
-    case "c" -> eastWindow();
-    default -> lookAround();
+          //This runs the method the user selects and converts input to lowercase
+          String choice = input.nextLine().toLowerCase();
+          switch (choice) {
+            case "a" -> inspectDoor();
+            case "b" -> westWindow();
+            case "c" -> eastWindow();
+            default -> lookAround();
   }
  }
 
@@ -105,7 +109,7 @@ public static void eastWindow(){
         firstChoice();
     }
   }
-/**This method prints a message and adds a rock to user inventory
+/**This method plays if the user selects d. This prints a message and adds a rock to user inventory
 The user cannot move forward without the rock. The user cannot pick up rock more than once.
  */
 public static void lookAround(){

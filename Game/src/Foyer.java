@@ -17,6 +17,10 @@ public class Foyer {
                 """);
         choiceFoyer();
     }
+
+    /**
+     * This method gives the user the option to move to different rooms
+     */
     public static void choiceFoyer() {
         System.out.printf("""
           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
