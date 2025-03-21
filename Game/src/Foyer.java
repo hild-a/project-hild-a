@@ -28,7 +28,7 @@ public class Foyer {
         //This runs the class the user selects and converts input to lowercase
         String choice = input.nextLine().toLowerCase();
         switch (choice) {
-            case "a" -> System.out.println("Hello World");
+            case "a" -> LivingRoom.run();
             case "b" -> EFrontRoom.run();
             default -> WFrontRoom.run();
         }
