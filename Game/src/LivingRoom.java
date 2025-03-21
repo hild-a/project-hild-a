@@ -40,16 +40,16 @@ public class LivingRoom {
      * if the user plays this method more than once then they receive a different message
      */
     public static void couch() {
-        if(!playedCouch){
+        if(playedCouch) {
             System.out.println("You have already searched this area");
-        }else {
-        System.out.println("You search the couch and find a piece of paper with the letter N written on it");
-        System.out.println("It is added to your inventory");
-        manager.addItem("Paper", 1);
-        playedCouch = true;
-        choiceLiving();
+        } else {
+            System.out.println("You search the couch and find a piece of paper with the letter N written on it");
+            System.out.println("It is added to your inventory");
+            manager.addItem("Paper", 1);
+            playedCouch = true;
+            choiceLiving();
     }
-    }
+}
 
     /**
      * This method runs the door game
