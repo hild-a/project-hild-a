@@ -1,6 +1,6 @@
 /**
  * This program decides how inventory items are represented. In this game it allows  inventory items to have quantities.
- */
+ *
 public class InItem {
         private String name;
         private int quantity;
