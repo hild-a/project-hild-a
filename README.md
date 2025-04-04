@@ -1,4 +1,4 @@
-Mansion Hunt
+# Mansion Hunt
 Project Milestone 2:
 
 A general description of your milestone 2 prototype. 
