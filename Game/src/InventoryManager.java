@@ -63,6 +63,7 @@ public class InventoryManager {
 
     /**
      * Method to print inventory (for debugging)
+     * The word "item" in the for loop acts as a placeholder for each element being accessed 
      * System.out.println("Current Inventory: " + manager.getInventory());
      */
     public void displayInventory() {

@@ -31,7 +31,7 @@ public class InItem {
     }
 
     /**
-     * Format for printing
+     * Creates a format for how items in the inventory will be held and printed
      * @override allows this method to override the default behavior from the object class meaning the
      * program will out put a string representation instead of the objects memory address
      */
