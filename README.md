@@ -10,6 +10,8 @@ removeItem() which allows items to be removed or for the quantities of items to 
 the InventoryManager and InItem classes into one file for organizational purposes, but in order to do this I would have to 
 make InItem private. This would mean only InventoryManager could use this class and that was affecting the programs 
 ability to run, so I put the files back into separate files and I plan to keep the inventory organized this way permanently.
+I plan to add an optional command to view a map that expands the farther you progress. Meaning that when you enter a room it is
+added to the map. I would also like to add another optional command that shows the player their current objective to help them progress.
 
 
 A general description of your milestone 2 prototype. 
