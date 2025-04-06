@@ -5,7 +5,12 @@ The inventory has been updated. Before the inventory was an arraylist that conta
 objects from the class "InItem." This update allows the arraylist to keep track of the quantities of each item where 
 before it could only keep track of the names. I also added some more changes that allow the inventory to function more
 efficiently such as putting an "@Override" line above the toString() method in the InItem class which allows the 
-arraylist to keep track of a formatted string representation for each memory address.
+arraylist to keep track of a formatted string representation for each memory address. I also added a method called 
+removeItem() which allows items to be removed or for the quantities of items to be decreased. I also attempted to combine 
+the InventoryManager and InItem classes into one file for organizational purposes, but in order to do this I would have to 
+make InItem private. This would mean only InventoryManager could use this class and that was affecting the programs 
+ability to run, so I put the files back into separate files and I plan to keep the inventory organized this way permanently.
+
 
 A general description of your milestone 2 prototype. 
 As part of your description you need to indicate what progress you made from milestone 1 to milestone 2. 
