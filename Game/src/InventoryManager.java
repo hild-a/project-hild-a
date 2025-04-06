@@ -1,5 +1,5 @@
 /**
- * This program now creates an object list instead of a string list.
+ * This program now creates an object list using the InItem class instead of a string list.
  * This program changes item quantities, checks if the inventory contains a specific item, and
  * prints the inventory for debugging purposes
  */
@@ -63,7 +63,7 @@ public class InventoryManager {
 
     /**
      * Method to print inventory (for debugging)
-     * The word "item" in the for loop acts as a placeholder for each element being accessed 
+     * The word "item" in the for loop acts as a placeholder for each element being accessed
      * System.out.println("Current Inventory: " + manager.getInventory());
      */
     public void displayInventory() {
