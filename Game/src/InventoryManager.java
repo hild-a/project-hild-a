@@ -1,12 +1,13 @@
 /**
- * This program holds several methods that manage the inventory and has an optional method to print the inventory.
- * Method displayInventory() may or may not be used in final game.
+ * This program now creates an object list instead of a string list.
+ * This program changes item quantities, checks if the inventory contains a specific item, and
+ * prints the inventory for debugging purposes
  */
 import java.util.ArrayList;
 
 public class InventoryManager {
-    // Class-level inventory list
-    private ArrayList<String> inventory = new ArrayList<>();
+    // Class-level inventory list of InItem objects
+    private ArrayList<InItem> inventory = new ArrayList<>();
 
     /**
      * This method adds an item to the inventory
@@ -38,7 +39,7 @@ public class InventoryManager {
     }
 
     /**
-     * This method reduces an items quantity in the inventory
+     * This method reduces an items quantity in the inventory or removes it
      */
     public void removeItem(String name, int quantity) {
         for (InItem item : inventory) {
@@ -52,7 +53,10 @@ public class InventoryManager {
             }
         }
     }
-    // Returns a formatted inventory list
+
+    /**
+     * This method makes the inventory a list of InItem objects
+     */
     public ArrayList<InItem> getInventory() {
         return new ArrayList<>(inventory);
     }
@@ -61,42 +65,12 @@ public class InventoryManager {
      * Method to print inventory (for debugging)
      * System.out.println("Current Inventory: " + manager.getInventory());
      */
-    public ArrayList<String> getInventory() {
-        return new ArrayList<>(inventory);
+    public void displayInventory() {
+        System.out.println("Current Inventory:");
+        for (InItem item : inventory) {
+            System.out.println(item);
         }
     }
 }
 
-/**
- * This method decides how inventory items are represented. In this game it allows  inventory items to have quantities.
- */
-public class InItem {
-    private String name;
-    private int quantity;
-
-    public InItem(String name, int quantity){
-        this.name = name;
-        this.quantity = quantity;
-    }
-    // Gets name
-    public String getName() {
-        return name;
-    }
-    // Gets quantity
-    public int getQuantity() {
-        return quantity;
-    }
-    // Increases quantity
-    public void increaseQuantity(int amount) {
-        this.quantity += amount;
-    }
-    // Decreases quantity
-    public void decreaseQuantity(int amount) {
-        this.quantity -= amount;
-    }
-    // Format for printing
-    public String toString() {
-        return name + " (x" + quantity + ")";
-    }
-}
 
