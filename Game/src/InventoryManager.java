@@ -8,27 +8,67 @@ public class InventoryManager {
     // Class-level inventory list
     private ArrayList<String> inventory = new ArrayList<>();
 
-    // Method to add an item to the inventory
+    /**
+     * This method adds an item to the inventory
+     */
     public void addItem(String name, int quantity) {
-        for (int i = 0; i < quantity; i++) {
-            inventory.add(name);
+        for (InItem item : inventory) {
+            if (item.getName().equals(name)) {
+                // If the inventory contains the item this line increases it's quantity
+                item.increaseQuantity(quantity);
+                return;
+            }
+        }
+        // This line adds a new item if it doesn't already exist in the inventory
+        inventory.add(new InItem(name, quantity));
+    }
+
+    /**
+     * This method checks if the inventory contains the item
+     * If the item is in the inventory this method returns true
+     * if not returns false
+     */
+    public boolean hasItem(String name) {
+        for (InItem item : inventory) {
+            if (item.getName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * This method reduces an items quantity in the inventory
+     */
+    public void removeItem(String name, int quantity) {
+        for (InItem item : inventory) {
+            if (item.getName().equals(name)) {
+                if (item.getQuantity() > quantity) {
+                    item.decreaseQuantity(quantity);
+                } else {
+                    inventory.remove(item);
+                }
+                return;
+            }
         }
     }
-
-    //Checks if the inventory contains an item
-    public boolean hasItem(String name) {
-        return inventory.contains(name);
+    // Returns a formatted inventory list
+    public ArrayList<InItem> getInventory() {
+        return new ArrayList<>(inventory);
     }
 
-    // Method to display the inventory (optional)
-    //System.out.println("Current Inventory: " + manager.getInventory());
+    /**
+     * Method to print inventory (for debugging)
+     * System.out.println("Current Inventory: " + manager.getInventory());
+     */
     public ArrayList<String> getInventory() {
         return new ArrayList<>(inventory);
+        }
     }
 }
 
 /**
- * This program decides how inventory items are represented. In this game it allows  inventory items to have quantities.
+ * This method decides how inventory items are represented. In this game it allows  inventory items to have quantities.
  */
 public class InItem {
     private String name;
@@ -46,7 +86,15 @@ public class InItem {
     public int getQuantity() {
         return quantity;
     }
-    //printing
+    // Increases quantity
+    public void increaseQuantity(int amount) {
+        this.quantity += amount;
+    }
+    // Decreases quantity
+    public void decreaseQuantity(int amount) {
+        this.quantity -= amount;
+    }
+    // Format for printing
     public String toString() {
         return name + " (x" + quantity + ")";
     }
