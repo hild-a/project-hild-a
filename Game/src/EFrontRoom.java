@@ -3,6 +3,7 @@
  */
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 
 public class EFrontRoom {
     static Scanner input = new Scanner(System.in);
@@ -58,6 +59,10 @@ public class EFrontRoom {
         System.out.println("*  🐦🌸🧍‍♂️  *");
         System.out.println("*          *");
         System.out.println("************");
+        doorChoice();
+    }
+
+    public static void doorChoice() {
         System.out.printf("""
           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
           Command?
@@ -72,7 +77,35 @@ public class EFrontRoom {
         }
     }
     public static void padlock() {
-        System.out.println("Enter three numbers:");
-        int code = input.nextInt();
+        System.out.printf("""
+                This padlock accepts three digits from one to ten
+                Enter a code by typing one digit and pressing enter
+                Repeat three times:
+                """);
+        int digit1 = 0;
+        int digit2 = 0;
+        int digit3 = 0;
+
+try {
+    int digit1 = input.nextInt();
+    int digit2 = input.nextInt();
+    int digit3 = input.nextInt();
+
+    if (digit1 < 1 || digit2 < 1 || digit3 < 1) {
+        System.out.println("Invalid entry! This padlock uses numbers 1-10");
+        doorChoice();
+    } else if (digit1 > 10 || digit2 > 10 || digit3 > 10) {
+        System.out.println("Invalid entry! This padlock uses numbers 1-10");
+        doorChoice();
+    } else if (digit1 == 3 && digit2 == 6 && digit3 == 8) {
+        System.out.println("This code is correct");
+    } else {
+        System.out.println("This code is incorrect");
+        doorChoice();
     }
+}catch (InputMismatchException e) {
+        //Catches non-integer input
+        System.out.println("Invalid entry! Please enter numbers only.");
+    }
+}
 }
