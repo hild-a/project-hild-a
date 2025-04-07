@@ -70,7 +70,8 @@ public static void inspectDoor(){
     //If, else statement determines if the user has "Rock" in their inventory
     if(manager.hasItem("Rock")){
       System.out.println("You use the rock to smash the lock and the door swings open");
-      Foyer.run();
+        manager.removeItem("Rock", 1);
+        Foyer.run();
     }else {
         System.out.println("The door is locked");
         firstChoice();
@@ -84,6 +85,7 @@ public static void inspectDoor(){
     //If, else statement determines if the user has "Rock" in their inventory
     if(manager.hasItem("Rock")){
         System.out.println("You smash the window with the rock and climb inside");
+        manager.removeItem("Rock", 1);
         WFrontRoom.run();
     }else {
         System.out.printf("""
@@ -102,6 +104,7 @@ public static void eastWindow(){
     //If, else statement determines if the user has "Rock" in their inventory
     if(manager.hasItem("Rock")){
         System.out.println("You smash the window with the rock and climb inside");
+        manager.removeItem("Rock", 1);
         EFrontRoom.run();
     }else {
         System.out.printf("""

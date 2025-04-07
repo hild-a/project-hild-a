@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 public class InventoryManager {
     // Class-level inventory list of InItem objects
-    private ArrayList<InItem> inventory = new ArrayList<>();
+    private static ArrayList<InItem> inventory = new ArrayList<>();
 
     /**
      * This method adds an item to the inventory

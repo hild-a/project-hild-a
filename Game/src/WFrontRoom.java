@@ -17,6 +17,7 @@ public class WFrontRoom {
                 There is a door to the East, a dresser in the corner, and
                 a desk stands against the West wall
                 """);
+        westChoice();
     }
     /**
      * This method prints options and runs a switch case statement

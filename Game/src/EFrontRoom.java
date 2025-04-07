@@ -16,6 +16,7 @@ public class EFrontRoom {
                 You enter the East front room
                 There is a chair in the corner, a door to the North, and a painting on each wall
                 """);
+        eastChoice();
     }
     public static void eastChoice() {
         System.out.printf("""
@@ -82,9 +83,6 @@ public class EFrontRoom {
                 Enter a code by typing one digit and pressing enter
                 Repeat three times:
                 """);
-        int digit1 = 0;
-        int digit2 = 0;
-        int digit3 = 0;
 
 try {
     int digit1 = input.nextInt();
