@@ -18,6 +18,9 @@ public class EFrontRoom {
                 """);
         eastChoice();
     }
+    /**
+     * This method prints options and runs a switch case statement
+     */
     public static void eastChoice() {
         System.out.printf("""
           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -36,6 +39,10 @@ public class EFrontRoom {
             default -> Foyer.run();
         }
     }
+    /**
+     * This method gives the player a piece of paper the first time they play it
+     * if the method is played again it prints a message and sends them back to eastChoice() method
+     */
     public static void inspectChair() {
         //If playedChair = true then this message will print and eastChoice() will play
         if(playedChair){
@@ -50,6 +57,10 @@ public class EFrontRoom {
             eastChoice();
         }
     }
+
+    /**
+     * This method prints a message and a picture to the player
+     */
     public static void baseDoor() {
         System.out.printf("""
                 The door is locked by a padlock with three dials
@@ -63,6 +74,9 @@ public class EFrontRoom {
         doorChoice();
     }
 
+    /**
+     * This method gives the user a choice of what to do with the door
+     */
     public static void doorChoice() {
         System.out.printf("""
           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -77,18 +91,23 @@ public class EFrontRoom {
             default -> eastChoice();
         }
     }
+
+    /**
+     * This method allows the user to try different codes on the padlock
+     * The only accepted code is 368 in that order
+      */
     public static void padlock() {
         System.out.printf("""
                 This padlock accepts three digits from one to ten
                 Enter a code by typing one digit and pressing enter
                 Repeat three times:
                 """);
-
+//try, catch, InputMismatchException is to catch user input that is not an integer
 try {
     int digit1 = input.nextInt();
     int digit2 = input.nextInt();
     int digit3 = input.nextInt();
-
+    //This if, else statement checks that each digit is between 1 and 10
     if (digit1 < 1 || digit2 < 1 || digit3 < 1) {
         System.out.println("Invalid entry! This padlock uses numbers 1-10");
         doorChoice();
@@ -96,17 +115,26 @@ try {
         System.out.println("Invalid entry! This padlock uses numbers 1-10");
         doorChoice();
     } else if (digit1 == 3 && digit2 == 6 && digit3 == 8) {
-        System.out.println("This code is correct");
+        System.out.printf("""
+                This code is correct!
+                The door unlocks and you enter a hallway
+                There is a door straight ahead and a dark staircase to the right that descends into darkness
+                """);
+        correctCode();
     } else {
         System.out.println("This code is incorrect");
         doorChoice();
     }
 }catch (InputMismatchException e) {
         //Catches non-integer input
-        System.out.println("Invalid entry! Please enter numbers only.");
+        System.out.println("Invalid entry! This padlock uses numbers");
         doorChoice();
     }
 }
+
+    /**
+     * This method prints a message and then sends the user back to eastChoice()
+     */
     public static void inspectPaintings() {
     System.out.printf("""
             You look around the room at each painting
@@ -116,5 +144,32 @@ try {
             The last is a scene of a dinner party with seven people sitting around a fireplace
             """);
     eastChoice();
+    }
+/**
+ * This method plays if your code is correct
+ */
+    public static void correctCode() {
+    System.out.printf(""" 
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                Command?
+                [A] Inspect door
+                [B] Descend stairs
+                [C] Return to East front room
+                """);
+    String choice = input.nextLine().toLowerCase();
+    switch (choice) {
+        case "a" -> aheadDoor();
+        case "b" -> Basement.run();
+        default -> eastChoice();
+    }
+
+
+/**
+ * This method will always play the same print line
+ * This door is to the living room, and it can only be unlocked from the other side
+ */
+    public static void aheadDoor() {
+    System.out.println("The door is locked");
+    correctCode();
     }
 }

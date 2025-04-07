@@ -138,7 +138,7 @@ public class LivingRoom {
         } else {
             System.out.printf("""
                     You try the door and it opens to a a hallway
-                    There is a door straight ahead and a dark staircase to the right that descends into darkness
+                    There is a door straight ahead and a dark staircase to the left that descends into darkness
                     """);
             playedThree = true;
             thirdDoor();
@@ -152,7 +152,7 @@ public class LivingRoom {
         System.out.printf(""" 
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                 Command?
-                [A] Inspect Door
+                [A] Inspect door
                 [B] Descend stairs
                 [C] Return to living room
                 """);
