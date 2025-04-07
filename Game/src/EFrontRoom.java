@@ -12,6 +12,25 @@ public class EFrontRoom {
 
         System.out.printf("""
                 You enter the East front room
+                
                 """);
+    }
+    public static void firstChoice() {
+        System.out.printf("""
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          Command?
+          [A] Inspect Door
+          [B] Inspect West Window
+          [C] Inspect East Window
+          [D] Look around
+          """);
+        //This runs the method the user selects and converts input to lowercase
+        String choice = input.nextLine().toLowerCase();
+        switch (choice) {
+            case "a" -> inspectDoor();
+            case "b" -> westWindow();
+            case "c" -> eastWindow();
+            default -> lookAround();
+        }
     }
 }

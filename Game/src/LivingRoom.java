@@ -9,6 +9,7 @@ public class LivingRoom {
     static Scanner input = new Scanner(System.in);
     static InventoryManager manager = new InventoryManager();
     private static boolean playedCouch = false; //used to track if user has played the couch method
+    private static boolean playedThree = false;
 
     public static void run() {
         System.out.printf("""
@@ -96,11 +97,10 @@ public class LivingRoom {
 
     /**
      * This method will give the user an item when it is first selected
-     * If the user has already selected a door and received one of the items then they will be sent back to
-     * choiceLiving()
+     * If the user has already selected a door then they will be sent back to choiceLiving()
      */
     public static void doorOne() {
-        if (manager.hasItem("Lock pick") || manager.hasItem("Rope") ) {
+        if (manager.hasItem("Lock pick") || manager.hasItem("Rope") || playedThree) {
             System.out.println("You try the handle, the door is now locked");
             choiceLiving();
         }else {
@@ -112,11 +112,10 @@ public class LivingRoom {
     }
     /**
      * This method will give the user an item when it is first selected
-     * If the user has already selected a door and received one of the items then they will be sent back to
-     * choiceLiving()
+     * If the user has already selected a door they will be sent back to choiceLiving()
      */
     public static void doorTwo() {
-        if (manager.hasItem("Rope") || manager.hasItem("Lock pick")) {
+        if (manager.hasItem("Rope") || manager.hasItem("Lock pick") || playedThree) {
             System.out.println("You try the handle, the door is now locked");
             choiceLiving();
         } else {
@@ -141,6 +140,7 @@ public class LivingRoom {
                     You try the door and it opens to a a hallway
                     There is a door straight ahead and a dark staircase to the right that descends into darkness
                     """);
+            playedThree = true;
             thirdDoor();
         }
     }

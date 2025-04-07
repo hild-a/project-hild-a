@@ -67,6 +67,7 @@ public static void introduction() {
      * If user proceeds they will be taken to foyer.
       */
 public static void inspectDoor(){
+    //If, else statement determines if the user has "Rock" in their inventory
     if(manager.hasItem("Rock")){
       System.out.println("You use the rock to smash the lock and the door swings open");
       Foyer.run();
@@ -80,6 +81,7 @@ public static void inspectDoor(){
      * to proceed. If user proceeds they will be taken to West front room
      */
     public static void westWindow(){
+    //If, else statement determines if the user has "Rock" in their inventory
     if(manager.hasItem("Rock")){
         System.out.println("You smash the window with the rock and climb inside");
         WFrontRoom.run();
@@ -97,6 +99,7 @@ public static void inspectDoor(){
      * to proceed. If user proceeds they will be taken to East front room
       */
 public static void eastWindow(){
+    //If, else statement determines if the user has "Rock" in their inventory
     if(manager.hasItem("Rock")){
         System.out.println("You smash the window with the rock and climb inside");
         EFrontRoom.run();
@@ -113,6 +116,7 @@ public static void eastWindow(){
 The user cannot move forward without the rock. The user cannot pick up rock more than once.
  */
 public static void lookAround(){
+    //If, else statement determines if the user has "Rock" in their inventory
    if(manager.hasItem("Rock")) {
        System.out.println("Nothing more to see here");
        firstChoice();
@@ -121,6 +125,7 @@ public static void lookAround(){
                You find a large rock in the garden
                +1 rock added to inventory
                """);
+       //adds 1 "Rock" to inventory
        manager.addItem("Rock", 1);
        firstChoice();
    }
