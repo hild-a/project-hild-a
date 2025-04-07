@@ -49,6 +49,7 @@ public class LivingRoom {
             System.out.println("You search the couch and find a piece of paper with the letter N written on it");
             System.out.println("It is added to your inventory");
             manager.addItem("Paper", 1);
+            System.out.println("Current Inventory: " + manager.getInventory());
             playedCouch = true;
             choiceLiving();
     }
@@ -88,14 +89,15 @@ public class LivingRoom {
         switch (choice) {
             case "a" -> doorOne();
             case "b" -> doorTwo();
-            case "c" -> Basement.run();
+            case "c" -> doorThree();
             default -> choiceLiving();
         }
     }
 
     /**
      * This method will give the user an item when it is first selected
-     * if the user already selected this door they will be sent back to choiceLiving()
+     * If the user has already selected a door and received one of the items then they will be sent back to
+     * choiceLiving()
      */
     public static void doorOne() {
         if (manager.hasItem("Lock pick") || manager.hasItem("Rope") ) {
@@ -104,12 +106,14 @@ public class LivingRoom {
         }else {
             System.out.println("You picked the wrong door but you receive +1 lock pick set for trying");
             manager.addItem("Lock pick", 1);
+            System.out.println("Current Inventory: " + manager.getInventory());
             choiceLiving();
         }
     }
     /**
      * This method will give the user an item when it is first selected
-     * if the user already selected this door they will be sent back to choiceLiving()
+     * If the user has already selected a door and received one of the items then they will be sent back to
+     * choiceLiving()
      */
     public static void doorTwo() {
         if (manager.hasItem("Rope") || manager.hasItem("Lock pick")) {
@@ -118,7 +122,54 @@ public class LivingRoom {
         } else {
             System.out.println("You picked the wrong door but you receive +1 rope for trying");
             manager.addItem("Rope", 1);
+            System.out.println("Current Inventory: " + manager.getInventory());
             choiceLiving();
         }
+    }
+
+    /**
+     * This method will always play the thirdDoor() method if door three is the users first choice
+     * If the user has already selected a door and received one of the items then they will be sent back to
+     * choiceLiving()
+     */
+    public static void doorThree() {
+        if (manager.hasItem("Rope") || manager.hasItem("Lock pick")) {
+            System.out.println("You try the handle, the door is now locked");
+            choiceLiving();
+        } else {
+            System.out.printf("""
+                    You try the door and it opens to a a hallway
+                    There is a door straight ahead and a dark staircase to the right that descends into darkness
+                    """);
+            thirdDoor();
+        }
+    }
+
+    /**
+     * This method plays if door three is your first choice
+     */
+    public static void thirdDoor() {
+        System.out.printf(""" 
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                Command?
+                [A] Inspect Door
+                [B] Descend stairs
+                [C] Return to living room
+                """);
+        String choice = input.nextLine().toLowerCase();
+        switch (choice) {
+            case "a" -> doorAhead();
+            case "b" -> Basement.run();
+            default -> choiceLiving();
+        }
+    }
+
+    /**
+     * This method will always play the same print line
+     * This door is to the office, and it can only be unlocked from the other side
+     */
+    public static void doorAhead() {
+        System.out.println("The door is locked");
+        thirdDoor();
     }
 }
