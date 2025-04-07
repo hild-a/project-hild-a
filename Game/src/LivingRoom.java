@@ -84,7 +84,7 @@ public class LivingRoom {
                 [A] Door 1
                 [B] Door 2
                 [C] Door 3
-                [D] Quit
+                [D] Continue searching room
                 """);
         String choice = input.nextLine().toLowerCase();
         switch (choice) {
