@@ -31,7 +31,7 @@ public class EFrontRoom {
         switch (choice) {
             case "a" -> inspectChair();
             case "b" -> baseDoor();
-            case "c" -> eastWindow();
+            case "c" -> inspectPaintings();
             default -> Foyer.run();
         }
     }
@@ -106,6 +106,17 @@ try {
 }catch (InputMismatchException e) {
         //Catches non-integer input
         System.out.println("Invalid entry! Please enter numbers only.");
+        doorChoice();
     }
 }
+    public static void inspectPaintings() {
+    System.out.printf("""
+            You look around the room at each painting
+            The first is a portrait of an old man with a macaw on his shoulder
+            The second is a smaller still life of a vase containing five carnations
+            The third is a scene of two sparrows flying, one of them is holding a milkweed in its beak
+            The last is a scene of a dinner party with seven people sitting around a fireplace
+            """);
+    eastChoice();
+    }
 }
