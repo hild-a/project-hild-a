@@ -45,6 +45,8 @@ public static void introduction() {
      */
     public static void firstChoice() {
     System.out.printf("""
+          You need to enter the house
+          Type a letter and press enter to select a command
           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
           Command?
           [A] Inspect Door
@@ -90,7 +92,7 @@ public static void inspectDoor(){
     }else {
         System.out.printf("""
                     The window is locked 
-                    You look inside, the lights are off and you see a dresser, desk, and side table 
+                    You look inside, the lights are off and you see a dresser and a desk 
                     There is one door on the East wall
                     """);
         firstChoice();
@@ -109,8 +111,8 @@ public static void eastWindow(){
     }else {
         System.out.printf("""
                    The window is locked 
-                   You look inside, the lights are off and you see a large leather chair and bookshelf
-                   There are two doors, one to the East and one to the West
+                   You look inside, the lights are off and you see a large leather chair and several paintings hung on the walls
+                   There are two doors inside, one to the North and one to the West
                    """);
         firstChoice();
     }
