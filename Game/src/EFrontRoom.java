@@ -162,11 +162,34 @@ public class EFrontRoom {
         String choice = input.nextLine().toLowerCase();
         switch (choice) {
             case "a" -> aheadDoor();
-            case "b" -> Basement.run();
+            case "b" -> descendStairs();
             default -> eastChoice();
         }
     }
 
+    /**
+     * This method makes sure the user has necessary items before they go to the next room
+     */
+    public static void descendStairs() {
+        //This if, else statement checks if the user has 3 pieces of paper and a key
+        if (manager.hasItem("Paper") && manager.hasItem("Key")) {
+            int paperCount = 0;
+            //Loops through every item in the inventory
+            for (InItem item : InventoryManager.getInventory()) {
+                if (item.getName().equals("Paper")) {
+                    paperCount = item.getQuantity();
+                }
+            }
+            //Checks quantity of paper
+            if (paperCount >= 3) {
+                Basement.run();
+            } else {
+                System.out.println("You are missing necessary items \nYou need 3 pieces of paper and a key");
+                correctCode();
+            }
+
+        }
+    }
     /**
      * This method will always play the same print line
      * This door is to the living room, and it can only be unlocked from the other side
