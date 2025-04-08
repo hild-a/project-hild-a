@@ -1,5 +1,5 @@
 /***
- * This class will run the next part of the game in the final version
+ * This program plays choices for basement room
  */
 
 import java.util.Scanner;

@@ -28,7 +28,7 @@ public class LivingRoom {
                 Command?
                 [A] Inspect the doors
                 [B] Inspect the couch
-                [C] Leave living room
+                [C] Go to foyer
                 """);
         //This runs the class/method the user selects and converts input to lowercase
         String choice = input.nextLine().toLowerCase();

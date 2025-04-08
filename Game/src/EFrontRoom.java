@@ -70,7 +70,7 @@ public class EFrontRoom {
                 """);
         System.out.println("************");
         System.out.println("*          *");
-        System.out.println("*  🐦🌸🧍‍♂️  *");
+        System.out.println("*  🐦🌸🧍‍♂️ *");
         System.out.println("*          *");
         System.out.println("************");
         doorChoice();
@@ -109,6 +109,8 @@ public class EFrontRoom {
             int digit1 = input.nextInt();
             int digit2 = input.nextInt();
             int digit3 = input.nextInt();
+            //Clears input
+            input.nextLine();
             //This if, else statement checks that each digit is between 1 and 10
             if (digit1 < 1 || digit2 < 1 || digit3 < 1) {
                 System.out.println("Invalid entry! This padlock uses numbers 1-10");
@@ -159,8 +161,8 @@ public class EFrontRoom {
                 [B] Descend stairs
                 [C] Return to East front room
                 """);
-        String choice = input.nextLine().toLowerCase();
-        switch (choice) {
+        String decision = input.nextLine().toLowerCase();
+        switch (decision) {
             case "a" -> aheadDoor();
             case "b" -> descendStairs();
             default -> eastChoice();
@@ -184,10 +186,14 @@ public class EFrontRoom {
             if (paperCount >= 3) {
                 Basement.run();
             } else {
+                //Not enough papers
                 System.out.println("You are missing necessary items \nYou need 3 pieces of paper and a key");
                 correctCode();
             }
-
+        }else{
+            //No key or no key and not enough papers
+            System.out.println("You are missing necessary items \nYou need 3 pieces of paper and a key");
+            correctCode();
         }
     }
     /**

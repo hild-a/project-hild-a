@@ -57,7 +57,7 @@ public class InventoryManager {
     /**
      * This method makes the inventory a list of InItem objects
      */
-    public ArrayList<InItem> getInventory() {
+    public static ArrayList<InItem> getInventory() {
         return new ArrayList<>(inventory);
     }
 

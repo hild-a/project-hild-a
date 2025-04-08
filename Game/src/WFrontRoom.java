@@ -26,16 +26,16 @@ public class WFrontRoom {
         System.out.printf("""
           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
           Command?
-          [A] Inspect Door
+          [A] Inspect desk
           [B] Inspect dresser
-          [C] Inspect desk
+          [C] Go to foyer
           """);
         //This runs the method the user selects and converts input to lowercase
         String choice = input.nextLine().toLowerCase();
         switch (choice) {
-            case "a" -> Foyer.run();
+            case "a" -> inspectDesk();
             case "b" -> inspectDresser();
-            default -> inspectDesk();
+            default -> Foyer.run();
         }
     }
 
