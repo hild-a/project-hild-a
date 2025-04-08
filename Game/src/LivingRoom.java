@@ -137,8 +137,9 @@ public class LivingRoom {
             choiceLiving();
         } else {
             System.out.printf("""
-                    You try the door and it opens to a a hallway
-                    There is a door straight ahead and a dark staircase to the left that descends into darkness
+                    You picked the correct door
+                    It opens to a a hallway
+                    There is another door straight ahead and a dark staircase to the left that descends into darkness
                     """);
             playedThree = true;
             thirdDoor();
