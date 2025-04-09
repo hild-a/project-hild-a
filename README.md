@@ -16,12 +16,6 @@ I plan to add an optional command to view a map that expands the farther you pro
 added to the map. I would also like to add another optional command that shows the player their current objective to help them progress.
 I also plan to add more rooms.
 
-
-A general description of your milestone 2 prototype. 
-As part of your description you need to indicate what progress you made from milestone 1 to milestone 2. 
-Any challenges you are currently facing
-Future directions for the project
-
 ## Directions
 This is an escape room game where you play as a thief breaking into a mansion in order to find an unknown treasure.
 Solve puzzles and collect items to move ahead.
