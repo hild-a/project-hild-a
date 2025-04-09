@@ -18,7 +18,6 @@ I also plan to add more rooms.
 
 ## Directions
 This is an escape room game where you play as a thief breaking into a mansion in order to find an unknown treasure.
-Solve puzzles and collect items to move ahead.
-To play type the letter next to the command you want to make and press enter. You will need to collect
-certain items and certain quantities of item to progress so search everywhere. 
+You will need to collect certain items and certain quantities of item to progress so search everywhere.
 Some items are optional to collect but may change the outcome of the game.
+To play type the letter next to the command you want to make and press enter. 
