@@ -34,8 +34,8 @@ public static void introduction() {
             There wasn't much else information, but it was enough for you to take the risk and search for it.
             Tonight is your last chance to collect this treasure before the owner's next of kin does tomorrow morning.
             
-            You look up at the mansion.
-            The front door is ahead of you. There is a window to your East and West.
+            You look up at the mansion
+            The front door is ahead of you. There is a window to your East and West
             """);
     firstChoice();
 }
