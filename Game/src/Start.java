@@ -30,11 +30,11 @@ public static void introduction() {
             It's night time, and the grounds are empty and quiet except for the winds and soft chirp of crickets in the
             distance. You stand in front of the mansion. Its face stretches to your right and left as far as the eye can see,
             each end disappearing into the darkness. You remember the tip you were given several weeks ago, slipped to you by
-            a fellow parton in a local pub (for a fee of course). The letter said, "Wooden case Basement,"
-            It was enough for you to take this risk to have a kind of wealth you've never experienced.
-            Tonight is the last chance you have to collect your boon.
+            a fellow parton in a local pub, a copy of a will that described something valuable left behind in the basement of a mansion.
+            There wasn't much else information, but it was enough for you to take the risk and search for it.
+            Tonight is your last chance to collect this treasure before the owner's next of kin does tomorrow morning.
             
-            You look up at your target.
+            You look up at the mansion.
             The front door is ahead of you. There is a window to your East and West.
             """);
     firstChoice();
