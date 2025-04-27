@@ -105,6 +105,8 @@ public class baseTwo {
                     The scales trays line up
                     The door to the left unlocks and swings open
                     """);
+        } else if (choice.equals('d')) {
+            basementChoice();
         } else {
             scaleChoice();
         }
