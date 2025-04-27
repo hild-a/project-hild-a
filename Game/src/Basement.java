@@ -35,12 +35,13 @@ public class Basement {
         switch (choice) {
             case "a" -> desk();
             case "b" -> inspectBarrel();
-            default -> door();
+            case "c" -> door();
+            default -> basementChoice();
         }
     }
 
     /**
-     *
+     * This method plays two different messages depending on if the user has played this method before
      */
     public static void desk() {
         if (playedDesk) {
@@ -62,9 +63,11 @@ public class Basement {
                     No more than two in a row, X equals zero
                     
                     """);
+            //Sets playedDesk boolean to true
             playedDesk = true;
             basementChoice();
         }
+    }
         /** */
         public static void inspectBarrel() {
             if (playedBarrel) {
@@ -78,6 +81,7 @@ public class Basement {
                 System.out.println("It is added to your inventory");
                 manager.addItem("Paper", 1);
                 System.out.println("Current Inventory: " + manager.getInventory());
+                //Sets playedBarrel boolean to true
                 playedBarrel = true;
                 basementChoice();
             }
@@ -105,9 +109,9 @@ public class Basement {
                     +-----+-----+-----+-----+-----+-----+
                     |  O  |  X  |  O  |  X  |  O  |  X  |
                     +-----+-----+-----+-----+-----+-----+
-                                  
+                    
                                    [X]  [O]
-                                   
+                    
                     """);
             doorPuzzle();
         }
@@ -127,18 +131,22 @@ public class Basement {
         public static void doorGuess() {
             //This runs the method the user selects and converts input to lowercase
             String choice = input.nextLine().toLowerCase();
-            if (choice.equals('x')){
-
-            }else if(choice.equals('o')){
+            if (choice.equals('x')) {
+                System.out.printf("""
+                        You press the button and the door swings open
+                        """);
+                baseTwo.run();
+            } else if (choice.equals('o')) {
                 System.out.printf("""
                         You push the button
                         Nothing happens
                         """);
                 input.nextLine();
                 doorPuzzle();
-            }else {
+            } else {
                 basementChoice();
             }
         }
     }
-}
+
+
