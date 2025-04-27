@@ -82,24 +82,63 @@ public class Basement {
                 basementChoice();
             }
         }
-        /** */
+        /**This method prompts a puzzle, the answer is X */
         public static void door() {
             System.out.printf("""
                     You look at the door
                     There is a a screen displaying a grid that is filled in with Xs and Os
                     The top left square is empty
                     Under the screen is a pair of buttons
+                    
                     """);
             System.out.printf("""
-                    _______________________
-                    |  |
-                    |
-                    |
-                    |
-                    |
-                    |
-                    -----------------------
+                    +-----+-----+-----+-----+-----+-----+
+                    |     |  O  |  X  |  O  |  X  |  O  |
+                    +-----+-----+-----+-----+-----+-----+
+                    |  O  |  X  |  x  |  O  |  X  |  O  |
+                    +-----+-----+-----+-----+-----+-----+
+                    |  X  |  O  |  O  |  X  |  O  |  X  |
+                    +-----+-----+-----+-----+-----+-----+
+                    |  x  |  O  |  O  |  X  |  X  |  O  |
+                    +-----+-----+-----+-----+-----+-----+
+                    |  O  |  X  |  X  |  O  |  O  |  X  |
+                    +-----+-----+-----+-----+-----+-----+
+                    |  O  |  X  |  O  |  X  |  O  |  X  |
+                    +-----+-----+-----+-----+-----+-----+
+                                  
+                                   [X]  [O]
+                                   
                     """);
+            doorPuzzle();
+        }
+        /**This method prompts a choice of the door puzzle */
+        public static void doorPuzzle() {
+            System.out.printf("""
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                    Command?
+                    [X] Press X button 
+                    [O] Press O button
+                    [C] Exit puzzle 
+                    """);
+            doorGuess();
+
+        }
+        /**This method decides if the users guess is correct */
+        public static void doorGuess() {
+            //This runs the method the user selects and converts input to lowercase
+            String choice = input.nextLine().toLowerCase();
+            if (choice.equals('x')){
+
+            }else if(choice.equals('o')){
+                System.out.printf("""
+                        You push the button
+                        Nothing happens
+                        """);
+                input.nextLine();
+                doorPuzzle();
+            }else {
+                basementChoice();
+            }
         }
     }
 }
