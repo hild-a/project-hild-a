@@ -8,10 +8,98 @@ import java.util.ArrayList;
 public class Basement {
     static Scanner input = new Scanner(System.in);
     static InventoryManager manager = new InventoryManager();
+    private static boolean playedBarrel = false;
+    private static boolean playedDesk = false;
 
     public static void run() {
-    System.out.printf("""
-            You enter the basement
-            """);
+        System.out.printf("""
+                You make your way down the staircase into a wine cellar
+                There is a shelf of wine barrels on the walls to your left and right
+                In the corner is a desk and a barrel that is not stacked with the others
+                """);
+    }
+
+    /**
+     * This method prints options and runs a switch case statement
+     */
+    public static void basementChoice() {
+        System.out.printf("""
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                Command?
+                [A] Inspect desk
+                [B] Inspect barrel
+                [C] Inspect door
+                """);
+        //This runs the method the user selects and converts input to lowercase
+        String choice = input.nextLine().toLowerCase();
+        switch (choice) {
+            case "a" -> desk();
+            case "b" -> inspectBarrel();
+            default -> door();
+        }
+    }
+
+    /**
+     *
+     */
+    public static void desk() {
+        if (playedDesk) {
+            System.out.printf("""
+                    You pick up the letter again
+                    It said this:
+                    
+                    No more than two in a row, X equals zero
+                    
+                    """);
+            basementChoice();
+        } else {
+            System.out.printf("""
+                    You inspect the desk
+                    There is a drawer on the front with a bolt that accepts a key
+                    You take the key you found from your pocket and unlock it
+                    Inside is a letter that says this:
+                    
+                    No more than two in a row, X equals zero
+                    
+                    """);
+            playedDesk = true;
+            basementChoice();
+        }
+        /** */
+        public static void inspectBarrel() {
+            if (playedBarrel) {
+                System.out.println("You have already searched this area");
+                basementChoice();
+            } else {
+                System.out.printf("""
+                        You remove the top of the barrel
+                        It is empty except for a piece of paper with the letter L written on it
+                        """);
+                System.out.println("It is added to your inventory");
+                manager.addItem("Paper", 1);
+                System.out.println("Current Inventory: " + manager.getInventory());
+                playedBarrel = true;
+                basementChoice();
+            }
+        }
+        /** */
+        public static void door() {
+            System.out.printf("""
+                    You look at the door
+                    There is a a screen displaying a grid that is filled in with Xs and Os
+                    The top left square is empty
+                    Under the screen is a pair of buttons
+                    """);
+            System.out.printf("""
+                    _______________________
+                    |  |
+                    |
+                    |
+                    |
+                    |
+                    |
+                    -----------------------
+                    """);
+        }
     }
 }
