@@ -17,6 +17,7 @@ public class Basement {
                 There is a shelf of wine barrels on the walls to your left and right
                 In the corner is a desk and a barrel that is not stacked with the others
                 """);
+        basementChoice();
     }
 
     /**
@@ -29,6 +30,7 @@ public class Basement {
                 [A] Inspect desk
                 [B] Inspect barrel
                 [C] Inspect door
+                
                 """);
         //This runs the method the user selects and converts input to lowercase
         String choice = input.nextLine().toLowerCase();
@@ -68,7 +70,7 @@ public class Basement {
             basementChoice();
         }
     }
-        /** */
+        /**This method give the player another note and prints a message if the user plays it more than once */
         public static void inspectBarrel() {
             if (playedBarrel) {
                 System.out.println("You have already searched this area");
@@ -123,13 +125,14 @@ public class Basement {
                     [X] Press X button 
                     [O] Press O button
                     [C] Exit puzzle 
+                    
                     """);
             doorGuess();
 
         }
         /**This method decides if the users guess is correct */
         public static void doorGuess() {
-            //This runs the method the user selects and converts input to lowercase
+            //This assigns the choice user selects and converts input to lowercase
             String choice = input.nextLine().toLowerCase();
             if (choice.equals('x')) {
                 System.out.printf("""
