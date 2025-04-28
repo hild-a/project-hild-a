@@ -1,5 +1,5 @@
 /***
- * This program plays choices for basement room
+ * This program plays choices for the second basement room
  */
 
 import java.util.Scanner;
