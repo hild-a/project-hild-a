@@ -16,32 +16,34 @@ public class baseTwo {
                 There are rows of shelves containing ancient looking artifacts and jars filled with various specimens
                 At the other end of the room is a large metal door and to the right of it is a table with a balance scale 
                 """);
-        basementChoice();
+        twoChoice();
     }
     /**
      * This method prints options and runs a switch case statement
      */
-    public static void basementChoice() {
+    public static void twoChoice() {
         System.out.printf("""
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                 Command?
                 [A] Inspect shelves
-                [B] Inspect scale
+                [B] Inspect Door
+                [C] Inspect scale
                 
                 """);
         //This runs the method the user selects and converts input to lowercase
         String choice = input.nextLine().toLowerCase();
         switch (choice) {
             case "a" -> shelves();
-            case "b" -> scale();
-            default -> basementChoice();
+            case "b" -> door();
+            case "c" -> scale();
+            default -> twoChoice();
         }
     }
-    /** */
+    /**This method plays if the user selects shelves */
     public static void shelves() {
         if (playedShelves) {
             System.out.println("You have already searched this area");
-            basementChoice();
+            twoChoice();
         } else {
             System.out.printf("""
                 You walk along the shelf, inspecting each item
@@ -55,10 +57,18 @@ public class baseTwo {
             System.out.println("Current Inventory: " + manager.getInventory());
             //Sets playedShelves boolean to true
             playedShelves = true;
-            basementChoice();
+            twoChoice();
         }
     }
-    /** */
+    /**This method prints if the user selects inspect door*/
+    public static void door() {
+        System.out.printf("""
+                You try the handle
+                The door is locked
+                """);
+        twoChoice();
+    }
+    /**This method plays if the user selects inspect scale */
     public static void scale() {
         System.out.printf(""" 
                 The scale had two trays
@@ -71,7 +81,7 @@ public class baseTwo {
                 """);
         scaleChoice();
     }
-    /** */
+    /**This method plays after the scale method */
     public static void scaleChoice() {
         System.out.printf("""
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -84,31 +94,47 @@ public class baseTwo {
                 """);
         //This assigns the choice user selects and converts input to lowercase
         String choice = input.nextLine().toLowerCase();
-        if (choice.equals('a')) {
+        //This if else statement plays different messages depending on the users choice
+        switch (choice) {
+            case "a":
             System.out.printf("""
                         The left tray tips lower than the right
                         The scale reads "12 lbs"
                         Nothing happens
                         """);
-            input.nextLine();
-            scale();
-        } else if (choice.equals('b')) {
+            scaleChoice();
+            break;
+            case "b":
             System.out.printf("""
                     The right tray tips lower than the left
                     The scale reads "25 lbs"
                     Nothing happens
                     """);
-            input.nextLine();
-            scale();
-        } else if (choice.equals('c')) {
-            System.out.printf("""
-                    The scales trays line up
-                    The door to the left unlocks and swings open
-                    """);
-        } else if (choice.equals('d')) {
-            basementChoice();
-        } else {
             scaleChoice();
+            break;
+            case "c":
+                if (playedShelves) {
+                    System.out.printf("""
+                            The scales trays line up
+                            The door to the left unlocks and swings open
+                            """);
+                    lastRoom.run();
+                    break;
+                }else {
+                    System.out.println("""
+                            The scales trays line up
+                            The door unlocks, but you are missing something
+                            Search the room again
+                            """);
+                    twoChoice();
+                    break;
+                }
+            case "d":
+            twoChoice();
+            break;
+            default:
+            scaleChoice();
+            break;
         }
     }
 }

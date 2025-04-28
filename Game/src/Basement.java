@@ -134,20 +134,32 @@ public class Basement {
         public static void doorGuess() {
             //This assigns the choice user selects and converts input to lowercase
             String choice = input.nextLine().toLowerCase();
-            if (choice.equals('x')) {
-                System.out.printf("""
-                        You press the button and the door swings open
-                        """);
-                baseTwo.run();
-            } else if (choice.equals('o')) {
+            switch (choice) {
+                case "x":
+                    if (playedBarrel) {
+                        System.out.printf("""
+                                You press the button and the door swings open
+                                """);
+                        baseTwo.run();
+                        break;
+                    }else {
+                        System.out.printf("""
+                                The door unlocks, but you are missing something
+                                Search the room again
+                                """);
+                        basementChoice();
+                        break;
+                    }
+                case "o":
                 System.out.printf("""
                         You push the button
                         Nothing happens
                         """);
-                input.nextLine();
                 doorPuzzle();
-            } else {
+                case "c":
                 basementChoice();
+                default:
+                    doorPuzzle();
             }
         }
     }
