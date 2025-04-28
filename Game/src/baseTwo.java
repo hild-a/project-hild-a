@@ -41,9 +41,11 @@ public class baseTwo {
     }
     /**This method plays if the user selects shelves */
     public static void shelves() {
+        //Plays if the user has already played this method
         if (playedShelves) {
             System.out.println("You have already searched this area");
             twoChoice();
+        //Plays if this is the users first time playing this method
         } else {
             System.out.printf("""
                 You walk along the shelf, inspecting each item
@@ -94,7 +96,7 @@ public class baseTwo {
                 """);
         //This assigns the choice user selects and converts input to lowercase
         String choice = input.nextLine().toLowerCase();
-        //This if else statement plays different messages depending on the users choice
+        //This if else statement plays different messages and methods depending on the users choice
         switch (choice) {
             case "a":
             System.out.printf("""

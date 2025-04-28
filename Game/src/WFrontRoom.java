@@ -8,6 +8,7 @@ import java.util.ArrayList;
 public class WFrontRoom {
     static Scanner input = new Scanner(System.in);
     static InventoryManager manager = new InventoryManager();
+    //Declaring booleans to keep track of whether these methods have been played
     private static boolean playedDresser = false;
     private static boolean playedDesk = false;
 

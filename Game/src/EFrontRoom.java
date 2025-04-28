@@ -8,7 +8,7 @@ import java.util.InputMismatchException;
 public class EFrontRoom {
     static Scanner input = new Scanner(System.in);
     static InventoryManager manager = new InventoryManager();
-    private static boolean playedPaintings = false;
+    //Declaring booleans to keep track of whether these methods have been played
     private static boolean playedChair = false;
 
     public static void run() {

@@ -24,7 +24,6 @@ public class lastRoom {
      * This method prints a message and then plays chestLock()
      */
     public static void chest() {
-        String[] unlock = {"u", "n", "l", "o", "c", "k"};
         System.out.printf("""
                 You kneel in front of the chest and examine the lock
                 There are six dials that only use letters

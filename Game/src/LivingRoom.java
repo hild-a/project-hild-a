@@ -8,6 +8,7 @@ import java.util.ArrayList;
 public class LivingRoom {
     static Scanner input = new Scanner(System.in);
     static InventoryManager manager = new InventoryManager();
+    //Declaring booleans to keep track of whether these methods have been played
     private static boolean playedCouch = false; //used to track if user has played the couch method
     private static boolean playedThree = false;
 
