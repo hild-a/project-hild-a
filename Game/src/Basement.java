@@ -67,6 +67,7 @@ public class Basement {
                     """);
             //Sets playedDesk boolean to true
             playedDesk = true;
+            manager.removeItem("Key", 1);
             basementChoice();
         }
     }

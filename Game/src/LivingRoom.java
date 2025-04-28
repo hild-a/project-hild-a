@@ -100,7 +100,7 @@ public class LivingRoom {
      * If the user has already selected a door then they will be sent back to choiceLiving()
      */
     public static void doorOne() {
-        if (manager.hasItem("Lock pick") || manager.hasItem("Rope") || playedThree) {
+        if (manager.hasItem("Lock pick") || manager.hasItem("Crowbar") || playedThree) {
             System.out.println("You try the handle, the door is now locked");
             choiceLiving();
         }else {
@@ -115,12 +115,12 @@ public class LivingRoom {
      * If the user has already selected a door they will be sent back to choiceLiving()
      */
     public static void doorTwo() {
-        if (manager.hasItem("Rope") || manager.hasItem("Lock pick") || playedThree) {
+        if (manager.hasItem("Crowbar") || manager.hasItem("Lock pick") || playedThree) {
             System.out.println("You try the handle, the door is now locked");
             choiceLiving();
         } else {
             System.out.println("You picked the wrong door but you receive +1 rope for trying");
-            manager.addItem("Rope", 1);
+            manager.addItem("Crowbar", 1);
             System.out.println("Current Inventory: " + manager.getInventory());
             choiceLiving();
         }
@@ -132,7 +132,7 @@ public class LivingRoom {
      * choiceLiving()
      */
     public static void doorThree() {
-        if (manager.hasItem("Rope") || manager.hasItem("Lock pick")) {
+        if (manager.hasItem("Crowbar") || manager.hasItem("Lock pick")) {
             System.out.println("You try the handle, the door is now locked");
             choiceLiving();
         } else {
