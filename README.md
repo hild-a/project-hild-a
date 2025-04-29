@@ -16,6 +16,12 @@ I plan to add an optional command to view a map that expands the farther you pro
 added to the map. I would also like to add another optional command that shows the player their current objective to help them progress.
 I also plan to add more rooms.
 
+Project Milestone: Final
+
+I added more rooms and puzzles. I also fixed some of the text. There wasn't much I needed to change with the code I had
+written so far. I chose not to add a map feature or objectives option because I decided they wouldn't improve the game much,
+and it would be more worth it to spend my time coming up with interesting puzzles.
+
 ## Directions
 This is an escape room game where you play as a thief breaking into a mansion in order to find an unknown treasure.
 You will need to collect certain items and certain quantities of item to progress so search everywhere.
