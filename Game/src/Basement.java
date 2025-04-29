@@ -14,9 +14,11 @@ public class Basement {
 
     public static void run() {
         System.out.printf("""
+                
                 You make your way down the staircase into a wine cellar
                 There is a shelf of wine barrels on the walls to your left and right
                 In the corner is a desk and a barrel that is not stacked with the others
+                And there is a door straight a head
                 """);
         basementChoice();
     }
@@ -49,6 +51,7 @@ public class Basement {
     public static void desk() {
         if (playedDesk) {
             System.out.printf("""
+                    
                     You pick up the letter again
                     It said this:
                     
@@ -58,12 +61,13 @@ public class Basement {
             basementChoice();
         } else {
             System.out.printf("""
+                    
                     You inspect the desk
                     There is a drawer on the front with a bolt that accepts a key
                     You take the key you found from your pocket and unlock it
                     Inside is a letter that says this:
                     
-                    No more than two in a row, X equals zero
+                    No more than two in a row, X count equals zero
                     
                     """);
             //Sets playedDesk boolean to true
@@ -79,6 +83,7 @@ public class Basement {
                 basementChoice();
             } else {
                 System.out.printf("""
+                        
                         You remove the top of the barrel
                         It is empty except for a piece of paper with the letter L written on it
                         """);
@@ -93,6 +98,7 @@ public class Basement {
         /**This method prompts a puzzle, the answer is X */
         public static void door() {
             System.out.printf("""
+                    
                     You look at the door
                     There is a a screen displaying a grid that is filled in with Xs and Os
                     The top left square is empty
@@ -140,12 +146,14 @@ public class Basement {
                 case "x":
                     if (playedBarrel) {
                         System.out.printf("""
+                                
                                 You press the button and the door swings open
                                 """);
                         baseTwo.run();
                         break;
                     }else {
                         System.out.printf("""
+                                
                                 The door unlocks, but you are missing something
                                 Search the room again
                                 """);
@@ -154,6 +162,7 @@ public class Basement {
                     }
                 case "o":
                 System.out.printf("""
+                        
                         You push the button
                         Nothing happens
                         """);

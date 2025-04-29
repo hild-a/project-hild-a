@@ -13,6 +13,7 @@ public class EFrontRoom {
 
     public static void run() {
         System.out.printf("""
+                
                 You enter the East front room
                 There is a chair in the corner, a door to the North, and a painting on each wall
                 """);
@@ -65,6 +66,7 @@ public class EFrontRoom {
      */
     public static void baseDoor() {
         System.out.printf("""
+                
                 The door is locked by a padlock with three dials
                 There is a framed piece of paper on the front of the door
                 """);
@@ -100,6 +102,7 @@ public class EFrontRoom {
      */
     public static void padlock() {
         System.out.printf("""
+                
                 This padlock accepts three digits from one to ten
                 Enter a code by typing one digit and pressing enter
                 Repeat three times:
@@ -120,6 +123,7 @@ public class EFrontRoom {
                 doorChoice();
             } else if (digit1 == 3 && digit2 == 6 && digit3 == 8) {
                 System.out.printf("""
+                        
                         This code is correct!
                         The door unlocks and you enter a hallway
                         There is a door straight ahead and a dark staircase to the right that descends into darkness
@@ -141,6 +145,7 @@ public class EFrontRoom {
      */
     public static void inspectPaintings() {
         System.out.printf("""
+                
                 You look around the room at each painting
                 The first is a portrait of an old man with a macaw on his shoulder
                 The second is a smaller still life of a vase containing five carnations

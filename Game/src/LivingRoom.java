@@ -14,6 +14,7 @@ public class LivingRoom {
 
     public static void run() {
         System.out.printf("""
+                
                 You enter the living room
                 There is a couch on the wall to the West, to the East there are three doors
                 """);
@@ -65,6 +66,7 @@ public class LivingRoom {
      */
     public static void doors() {
         System.out.printf("""
+                
                 You turn toward the doors
                 A sign above them says,
                 "Only one door tells the truth"
@@ -138,6 +140,7 @@ public class LivingRoom {
             choiceLiving();
         } else {
             System.out.printf("""
+                    
                     You picked the correct door
                     It opens to a a hallway
                     There is another door straight ahead and a dark staircase to the left that descends into darkness

@@ -35,7 +35,8 @@ public static void introduction() {
             Tonight is your last chance to collect this treasure before the owner's next of kin does tomorrow morning.
             
             You look up at the mansion
-            The front door is ahead of you. There is a window to your East and West01
+            The front door is ahead of you 
+            There is a window to your East and West
             """);
     firstChoice();
 }
@@ -91,6 +92,7 @@ public static void inspectDoor(){
         WFrontRoom.run();
     }else {
         System.out.printf("""
+                    
                     The window is locked 
                     You look inside, the lights are off and you see a dresser and a desk 
                     There is one door on the East wall
@@ -110,6 +112,7 @@ public static void eastWindow(){
         EFrontRoom.run();
     }else {
         System.out.printf("""
+                   
                    The window is locked 
                    You look inside, the lights are off and you see a large leather chair and several paintings hung on the walls
                    There are two doors inside, one to the North and one to the West
@@ -127,6 +130,7 @@ public static void lookAround(){
        firstChoice();
    }else {
        System.out.printf("""
+               
                You find a large rock in the garden
                +1 rock added to inventory
                """);

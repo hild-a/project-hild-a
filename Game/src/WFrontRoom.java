@@ -14,6 +14,7 @@ public class WFrontRoom {
 
     public static void run() {
         System.out.printf("""
+                
                 you enter the west front room
                 There is a door to the East, a dresser in the corner, and
                 a desk stands against the West wall

@@ -12,6 +12,7 @@ public class baseTwo {
 
     public static void run() {
         System.out.printf("""
+                
                 You enter the next room
                 There are rows of shelves containing ancient looking artifacts and jars filled with various specimens
                 At the other end of the room is a large metal door and to the right of it is a table with a balance scale 
@@ -48,6 +49,7 @@ public class baseTwo {
         //Plays if this is the users first time playing this method
         } else {
             System.out.printf("""
+                
                 You walk along the shelf, inspecting each item
                 You see a jar marked "Case 1" that holds a preserved octopus
                 The animal has a piece of rolled paper in one of it's tentacles
@@ -65,6 +67,7 @@ public class baseTwo {
     /**This method prints if the user selects inspect door*/
     public static void door() {
         System.out.printf("""
+                
                 You try the handle
                 The door is locked
                 """);
@@ -72,14 +75,15 @@ public class baseTwo {
     }
     /**This method plays if the user selects inspect scale */
     public static void scale() {
-        System.out.printf(""" 
+        System.out.printf("""
+                 
                 The scale had two trays
-                The tray on the left held a weight labeled "17 lbs"
-                The tray on the right was empty
-                At the base of the pedestal there were three jars
-                The jars were unlabeled, one held blue liquid, one held red liquid,
-                And the last held green liquid
-                You noticed only two jars could fit in the empty tray on the scale
+                The tray on the left holds a weight labeled "17 lbs"
+                The tray on the right is empty
+                At the base of the pedestal there are three jars
+                The jars are unlabeled, one holds a blue liquid, one holds a red liquid,
+                And the last holds a green liquid
+                You notice only two jars can fit in the empty tray on the scale
                 """);
         scaleChoice();
     }
@@ -100,6 +104,7 @@ public class baseTwo {
         switch (choice) {
             case "a":
             System.out.printf("""
+                        
                         The left tray tips lower than the right
                         The scale reads "12 lbs"
                         Nothing happens
@@ -108,6 +113,7 @@ public class baseTwo {
             break;
             case "b":
             System.out.printf("""
+                    
                     The right tray tips lower than the left
                     The scale reads "25 lbs"
                     Nothing happens
@@ -117,6 +123,7 @@ public class baseTwo {
             case "c":
                 if (playedShelves) {
                     System.out.printf("""
+                            
                             The scales trays line up
                             The door to the left unlocks and swings open
                             """);
@@ -124,6 +131,7 @@ public class baseTwo {
                     break;
                 }else {
                     System.out.println("""
+                            
                             The scales trays line up
                             The door unlocks, but you are missing something
                             Search the room again

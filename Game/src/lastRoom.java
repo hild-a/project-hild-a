@@ -10,6 +10,7 @@ public class lastRoom {
 
     public static void run() {
         System.out.printf("""
+                
                 You enter the last room
                 To your left there is a window at the top of the wall
                 It is depressed about 2 feet into the ground
@@ -25,13 +26,14 @@ public class lastRoom {
      */
     public static void chest() {
         System.out.printf("""
+                
                 You kneel in front of the chest and examine the lock
                 There are six dials that only use letters
                 Only one letter is filled in:
                 
                 * * * * C * 
                 
-                You remember the notes you collected 
+                You remember the pieces of paper you collected 
                 and the letters written on them:
                 [L] [K] [U] [O] [N] 
                 
