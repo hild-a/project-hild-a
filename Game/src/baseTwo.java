@@ -78,24 +78,28 @@ public class baseTwo {
         System.out.printf("""
                  
                 The scale had two trays
-                The tray on the left holds a weight labeled "17 lbs"
+                The tray on the left holds a weight labeled "15 lbs"
                 The tray on the right is empty
-                At the base of the pedestal there are three jars
+                At the base of the pedestal there are four jars
                 The jars are unlabeled, one holds a blue liquid, one holds a red liquid,
-                And the last holds a green liquid
+                one holds a green liquid, and one holds a yellow liquid
+                Only the yellow jar has a weight labeled on it: "5 lbs"
                 You notice only two jars can fit in the empty tray on the scale
                 """);
         scaleChoice();
     }
-    /**This method plays after the scale method */
+    /**This method plays after the scale method. Correct choice is c*/
     public static void scaleChoice() {
         System.out.printf("""
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-                Command?
-                [A] Place the blue and red jars on the scale
-                [B] Place the blue and green jars on the scale
-                [C] Place the red and green jars on the scale
-                [D] Exit the scale
+                Select which combination of jars to put on the scale
+                [A] Blue and red
+                [B] Blue and green
+                [C] Blue and yellow
+                [D] Red and green
+                [E] Red adn yellow
+                [F] Green and yellow
+                [G] Exit the scale
                 
                 """);
         //This assigns the choice user selects and converts input to lowercase
@@ -115,7 +119,7 @@ public class baseTwo {
             System.out.printf("""
                     
                     The right tray tips lower than the left
-                    The scale reads "25 lbs"
+                    The scale reads "17 lbs"
                     Nothing happens
                     """);
             scaleChoice();
@@ -140,6 +144,33 @@ public class baseTwo {
                     break;
                 }
             case "d":
+                System.out.printf("""
+                        
+                        The left tray tips lower than the right
+                        The scale reads "9 lbs"
+                        Nothing happens
+                        """);
+                scaleChoice();
+                break;
+            case "e":
+                System.out.printf("""
+                        
+                        The left tray tips lower than the right
+                        The scale reads "7 lbs"
+                        Nothing happens
+                        """);
+                scaleChoice();
+                break;
+            case "f":
+                System.out.printf("""
+                        
+                        The left tray tips lower than the right
+                        The scale reads "12 lbs"
+                        Nothing happens
+                        """);
+                scaleChoice();
+                break;
+            case "g":
             twoChoice();
             break;
             default:
